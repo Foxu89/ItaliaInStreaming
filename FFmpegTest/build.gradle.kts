@@ -1,4 +1,6 @@
 import com.lagradost.cloudstream3.gradle.tasks.CompileDexTask
+import java.io.File
+import java.util.zip.ZipFile
 
 version = 1
 
@@ -30,8 +32,8 @@ val prepareFfmpeg by tasks.registering {
         val classesDir = ffmpegClassesDir.get().asFile.apply { deleteRecursively(); mkdirs() }
         val index = StringBuilder()
 
-        java.util.zip.ZipFile(ffmpegAar.singleFile).use { zip ->
-            for (entry in zip.entries()) {
+        ZipFile(ffmpegAar.singleFile).use { zip ->
+            for (entry in zip.entries().asSequence()) {
                 val parts = entry.name.split("/")
                 when {
                     entry.name == "classes.jar" ->

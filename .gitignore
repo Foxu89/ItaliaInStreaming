@@ -10,4 +10,4 @@
 .cxx
 *.properties
 .vscode
-FFmpegTest/src/main/res/raw/
+**/FFmpegTest/src/main/res/raw/
