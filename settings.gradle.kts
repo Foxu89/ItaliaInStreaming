@@ -17,6 +17,7 @@ include(
 //    "Cinemacity",
 //    "CorsaroNero",
 //    "DaddyLive",
+    "FFmpegTest",
 //    "GuardaSerie",
     "GuardaPlay",
 //    "Huhu",
