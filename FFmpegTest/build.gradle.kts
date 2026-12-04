@@ -77,11 +77,13 @@ abstract class PrepareFfmpeg : DefaultTask() {
 }
 
 val ffmpegAar: Configuration by configurations.creating { isTransitive = false }
-val ffmpegJars: Configuration by configurations.creating { isTransitive = false }
+val ffmpegJars: Configuration by configurations.creating
 
 dependencies {
     ffmpegAar("dev.ffmpegkit-maintained:ffmpeg:8.1.7@aar")
-    ffmpegJars("com.arthenica:smart-exception-java:0.2.1")
+    ffmpegJars("com.arthenica:smart-exception-java:0.2.1") {
+        exclude(group = "org.jetbrains")
+    }
 }
 
 val prepareFfmpeg by tasks.registering(PrepareFfmpeg::class) {

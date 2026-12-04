@@ -79,13 +79,13 @@ object FFmpegProbe {
                     System.load(File(dir, lib.fileName).absolutePath)
                     false
                 } catch (t: Throwable) {
-                    lastError[lib.fileName] = t.message.orEmpty()
+                    lastError.putIfAbsent(lib.fileName, "${t.javaClass.simpleName}: ${t.message.orEmpty()}")
                     true
                 }
             }
         }
 
-        pending.forEach { report.line("  ${it.fileName}: ${lastError[it.fileName]?.take(200)}") }
+        pending.forEach { report.line("  ${it.fileName}: ${lastError[it.fileName]?.take(300)}") }
         return pending.map { it.fileName }
     }
 
