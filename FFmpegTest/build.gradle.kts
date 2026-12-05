@@ -4,7 +4,7 @@ import java.io.InputStream
 import java.util.zip.ZipFile
 import java.util.zip.ZipInputStream
 
-version = 1
+version = 2
 
 android {
     buildFeatures {
